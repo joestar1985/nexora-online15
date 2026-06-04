@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXORA | Premium Digital Agency offering Website, Microsoft PowerPoint, Microsoft Excel, Microsoft Word, and Translation services.">
+<title>NEXORA | Premium Digital Agency</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================
+   VARIABLES & GLOBALS
+   ========================================= */
+:root {
+  --bg-color: #0b1120;
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.75);
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --secondary: #7c3aed;
+  --accent: #60a5fa;
+  --accent-gradient: linear-gradient(90deg, #60a5fa, #c084fc);
+  --primary-gradient: linear-gradient(90deg, #2563eb, #1d4ed8);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --border-light: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* =========================================
+   SCROLLBAR & EFFECTS
+   ========================================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 20px;
+}
+
+/* BACKGROUND LIGHTS */
+.bg-light {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(90px);
+  z-index: -1;
+  opacity: 0.25;
+  animation: float 8s ease-in-out infinite;
+}
+.one {
+  top: -150px;
+  left: -150px;
+  background: var(--primary);
+}
+.two {
+  bottom: -150px;
+  right: -150px;
+  background: var(--secondary);
+  animation-delay: 2s;
+}
+
+/* =========================================
+   TOPBAR & HERO
+   ========================================= */
+.topbar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding: 12px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-light);
+  animation: fadeDown 1s ease;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+.hero-box {
+  max-width: 900px;
+}
+
+.logo {
+  font-size: 18px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: var(--accent);
+}
+
+.hero h1 {
+  font-size: 78px;
+  line-height: 1.08;
+  font-weight: 800;
+  margin-bottom: 18px;
+  animation: fadeUp 1s ease;
+}
+.hero h1 span {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 22px;
+  opacity: 0.9;
+  max-width: 760px;
+  margin: auto;
+  line-height: 1.7;
+  animation: fadeUp 1.3s ease;
+}
+
+/* TYPING EFFECT WITH BLINKING CURSOR */
+.typing {
+  margin-top: 16px;
+  font-size: 16px;
+  color: #93c5fd;
+  min-height: 24px;
+  font-weight: 500;
+}
+.typing::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+}
+
+/* BUTTONS */
+.btns {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+.btn {
+  padding: 15px 32px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.35s ease;
+  display: inline-block;
+}
+.primary {
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+}
+.secondary {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+}
+.btn:hover {
+  transform: translateY(-5px) scale(1.03);
+}
+.primary:hover {
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.5);
+}
+.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.scroll {
+  margin-top: 45px;
+  font-size: 14px;
+  opacity: 0.7;
+  animation: float 2s ease infinite;
+}
+
+/* =========================================
+   PAGES SETUP & TITLES
+   ========================================= */
+#servicesPage {
+  display: none;
+  padding-bottom: 60px;
+  animation: fadeUp 0.8s ease;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 42px;
+  font-weight: 800;
+  margin: 70px 0 12px;
+}
+.section-sub {
+  text-align: center;
+  max-width: 760px;
+  margin: auto;
+  opacity: 0.75;
+  padding: 0 20px;
+}
+
+/* =========================================
+   SERVICES CARDS
+   ========================================= */
+.services {
+  max-width: 1250px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-light);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.card:hover img {
+  transform: scale(1.05);
+}
+.card-body {
+  padding: 22px;
+}
+.icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.card h3 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+.card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 16px;
+  color: #93c5fd;
+  font-weight: 500;
+}
+.small-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+.small-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* =========================================
+   FEATURES, STATS & REVIEWS
+   ========================================= */
+.features {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+.feature {
+  background: var(--glass-bg);
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid var(--border-light);
+  text-align: center;
+  transition: transform 0.3s;
+}
+.feature:hover {
+  transform: translateY(-5px);
+}
+.feature h4 {
+  margin: 12px 0;
+  font-size: 19px;
+}
+.feature p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.stats {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.stat {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  padding: 26px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.stat h3 {
+  font-size: 36px;
+  margin-bottom: 5px;
+}
+
+.reviews {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.review {
+  background: var(--glass-bg);
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid var(--border-light);
+}
+.review p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+/* =========================================
+   PRICING
+   ========================================= */
+.pricing {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+.plan {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid var(--border-light);
+  transition: transform 0.3s ease;
+}
+.plan:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+}
+.plan h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.price {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.plan p {
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* =========================================
+   CONTACT FORM
+   ========================================= */
+.form-wrap {
+  padding: 40px 20px 70px;
+}
+.form-section {
+  max-width: 950px;
+  margin: auto;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-light);
+  padding: 40px;
+  border-radius: 28px;
+}
+.form-section h2 {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+.form-section .sub {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 35px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.input-box {
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--glass-bg);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: 0.3s ease;
+}
+textarea {
+  height: 160px;
+  resize: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+}
+select option {
+  background: var(--bg-color);
+  color: white;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 16px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 14px;
+  background: var(--primary-gradient);
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+button[type="submit"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+}
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+#status {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+#thankyou {
+  display: none;
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 60px 30px;
+  text-align: center;
+  background: var(--card-bg);
+  border-radius: 25px;
+  border: 1px solid var(--border-light);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+  margin-top: 50px;
+  background: #020617;
+  padding: 55px 20px;
+}
+.footer-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 30px;
+}
+footer h3 {
+  margin-bottom: 15px;
+  color: white;
+}
+footer p, footer a {
+  display: block;
+  color: #94a3b8;
+  margin-bottom: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+footer a:hover {
+  color: var(--accent);
+}
+
+/* =========================================
+   ANIMATIONS & MEDIA QUERIES
+   ========================================= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(18px); }
+  100% { transform: translateY(0); }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 46px; }
+  .hero p { font-size: 18px; }
+  .section-title { font-size: 32px; }
+  .grid, .footer-grid { grid-template-columns: 1fr; }
+  .topbar {
+    gap: 14px;
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-light one"></div>
+<div class="bg-light two"></div>
+
+<main id="homePage">
+  <div class="topbar">
+    <span>💻 Web Development</span>
+    <span>⚡ Fast Delivery</span>
+    <span>📩 24/7 Support</span>
+  </div>
+
+  <section class="hero">
+    <div class="hero-box">
+      <div class="logo">NEXORA</div>
+      <h1>Build Your <span>Digital Future</span></h1>
+      <p>We create websites, Microsoft PowerPoint presentations, Microsoft Word documents, Microsoft Excel spreadsheets, and premium digital solutions that help your brand grow fast.</p>
+      
+      <div class="typing" id="typing"></div>
+
+      <div class="btns">
+        <button class="btn primary" onclick="openSecondPage()">Start Now</button>
+        <button class="btn secondary" onclick="openSecondPage()">View Services</button>
+      </div>
+
+      <div class="scroll">↓ Scroll Ready</div>
+    </div>
+  </section>
+</main>
+
+<div id="servicesPage">
+
+  <h2 class="section-title">What We Offer</h2>
+  <p class="section-sub">Professional services designed for ambitious clients.</p>
+
+  <section class="services">
+    <article class="card reveal">
+      <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80" alt="Website Design Services">
+      <div class="card-body">
+        <div class="icon">🌐</div>
+        <h3>Website</h3>
+        <p>Responsive modern websites for brands, stores and businesses.</p>
+        <div class="meta"><span>From $30</span><span>2-5 Days</span></div>
+        <a href="#order" class="small-btn">Order</a>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Microsoft_Office_PowerPoint_%282019-present%29.svg" alt="Microsoft PowerPoint Services" style="object-fit: contain; padding: 25px; background: rgba(255, 255, 255, 0.03);">
+      <div class="card-body">
+        <div class="icon">📊</div>
+        <h3>Microsoft PowerPoint</h3>
+        <p>Professional presentations for school, business and pitching.</p>
+        <div class="meta"><span>From $15</span><span>1-2 Days</span></div>
+        <a href="#order" class="small-btn">Order</a>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Microsoft_Office_Word_%282019%E2%80%93present%29.svg" alt="Microsoft Word Services" style="object-fit: contain; padding: 25px; background: rgba(255, 255, 255, 0.03);">
+      <div class="card-body">
+        <div class="icon">📄</div>
+        <h3>Microsoft Word</h3>
+        <p>Reports, resumes and polished professional documents.</p>
+        <div class="meta"><span>From $10</span><span>Same Day</span></div>
+        <a href="#order" class="small-btn">Order</a>
+      </div>
+    </article>
+    
+    <article class="card reveal">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Microsoft_Office_Excel_%282019%E2%80%93present%29.svg" alt="Microsoft Excel Services" style="object-fit: contain; padding: 25px; background: rgba(255, 255, 255, 0.03);">
+      <div class="card-body">
+        <div class="icon">📈</div>
+        <h3>Microsoft Excel</h3>
+        <p>Data entry, formulas, and professional spreadsheet formatting.</p>
+        <div class="meta"><span>From $10</span><span>Same Day</span></div>
+        <a href="#order" class="small-btn">Order</a>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Translation Services">
+      <div class="card-body">
+        <div class="icon">🌍</div>
+        <h3>Translation</h3>
+        <p>Fast accurate translation for documents and business use.</p>
+        <div class="meta"><span>From $8</span><span>Fast</span></div>
+        <a href="#order" class="small-btn">Order</a>
+      </div>
+    </article>
+  </section>
+
+  <h2 class="section-title">Why Choose NEXORA</h2>
+  <section class="features">
+    <div class="feature"><h4>⚡ Fast Delivery</h4><p>Quick results without losing quality.</p></div>
+    <div class="feature"><h4>💎 Premium Quality</h4><p>Modern designs that look professional.</p></div>
+    <div class="feature"><h4>💰 Fair Pricing</h4><p>Strong value for every budget.</p></div>
+    <div class="feature"><h4>📩 Full Support</h4><p>Always available to help you.</p></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><h3>50+</h3><p>Projects</p></div>
+    <div class="stat"><h3>30+</h3><p>Clients</p></div>
+    <div class="stat"><h3>24/7</h3><p>Support</p></div>
+    <div class="stat"><h3>100%</h3><p>Effort</p></div>
+  </section>
+
+  <h2 class="section-title">Client Reviews</h2>
+  <section class="reviews">
+    <div class="review">⭐⭐⭐⭐⭐<p>Very professional and fast service.</p><strong>- Ahmed</strong></div>
+    <div class="review">⭐⭐⭐⭐⭐<p>My website looked amazing. Highly recommend.</p><strong>- Sara</strong></div>
+    <div class="review">⭐⭐⭐⭐⭐<p>Quick communication and quality work.</p><strong>- Omar</strong></div>
+  </section>
+
+  <h2 class="section-title">Pricing Plans</h2>
+  <section class="pricing">
+    <div class="plan">
+      <h3>Starter</h3>
+      <div class="price">$20</div>
+      <p>Small tasks</p>
+      <p>Fast delivery</p>
+    </div>
+    <div class="plan">
+      <h3>Pro</h3>
+      <div class="price">$50</div>
+      <p>Business projects</p>
+      <p>Priority support</p>
+    </div>
+    <div class="plan">
+      <h3>Premium</h3>
+      <div class="price">$100</div>
+      <p>Advanced custom work</p>
+      <p>Best value</p>
+    </div>
+  </section>
+
+  <div class="form-wrap" id="order">
+    <section class="form-section">
+      <h2>Start Your Project 🚀</h2>
+      <div class="sub">Tell us what you need and we’ll contact you soon.</div>
+
+      <div id="status"></div>
+
+      <form id="myForm">
+        <div class="grid">
+          <div class="input-box">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="input-box">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="input-box">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" required>
+          </div>
+          <div class="input-box">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Choose a service</option>
+              <option value="Website">Website</option>
+              <option value="PowerPoint">Microsoft PowerPoint</option>
+              <option value="Word File">Microsoft Word</option>
+              <option value="Excel">Microsoft Excel</option>
+              <option value="Translation">Translation</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-box">
+          <label for="message">Project Details</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <button type="submit" id="btn">🚀 Send Request</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="thankyou">
+    <h1>🎉 Thank You!</h1>
+    <p>We received your request successfully.</p>
+    <p>We will contact you soon 🚀</p>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>NEXORA</h3>
+        <p>Premium digital solutions for modern brands.</p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <a href="#order">Website</a>
+        <a href="#order">Microsoft PowerPoint</a>
+        <a href="#order">Microsoft Word</a>
+        <a href="#order">Microsoft Excel</a>
+        <a href="#order">Translation</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>📧 yousefashraf1582011@gmail.com</p>
+        <p>📱 01551623655</p>
+        <p>© 2026 NEXORA</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Page Transition
+  function openSecondPage() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("servicesPage").style.display = "block";
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Typing Effect
+  const words = ["Websites", "Microsoft PowerPoint", "Microsoft Word", "Microsoft Excel", "Translation", "Premium Solutions"];
+  let i = 0, j = 0, current = "", isDeleting = false;
+  
+  function type() {
+    current = words[i];
+    document.getElementById("typing").innerText = current.substring(0, j);
+
+    if (!isDeleting && j < current.length) {
+      j++;
+      setTimeout(type, 90);
+    } else if (isDeleting && j > 0) {
+      j--;
+      setTimeout(type, 45);
+    } else {
+      isDeleting = !isDeleting;
+      if (!isDeleting) { i = (i + 1) % words.length; }
+      setTimeout(type, 700);
+    }
+  }
+  type();
+
+  // Reveal Elements on Scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // Formspree Submission Logic
+  const form = document.getElementById("myForm");
+  const status = document.getElementById("status");
+  const btn = document.getElementById("btn");
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    status.style.color = "#93c5fd";
+    status.innerText = "⏳ Sending...";
+    btn.disabled = true;
+
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch("https://formspree.io/f/xykloqwg", {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" }
+      });
+
+      if (res.ok) {
+        document.querySelector(".form-wrap").style.display = "none";
+        document.getElementById("thankyou").style.display = "block";
+        form.reset();
+        status.innerText = "";
+      } else {
+        status.style.color = "#ef4444";
+        status.innerText = "❌ Error sending request, please try again.";
+        btn.disabled = false;
+      }
+    } catch {
+      status.style.color = "#ef4444";
+      status.innerText = "❌ Network error. Please check your connection.";
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
